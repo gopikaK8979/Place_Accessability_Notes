@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>AccessNotes — Place Accessibility Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">A</span><span>access<span class="brand-light">notes</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Places</a>
+      <div class="side-tip"><span class="tip-icon">✳</span><strong>Small details matter.</strong><p>Keep a record of access features you have personally checked, so others know what to expect.</p></div>
+      <div class="side-bottom"><span class="status-dot"></span> Saved on this device</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> Places</div><div class="avatar">AN</div></header>
+      <section class="welcome">
+        <div><div class="eyebrow">ACCESSIBILITY DIRECTORY</div><h1>Places, made clearer.</h1><p class="subhead">A personal log of accessibility features you've checked in person.</p></div>
+        <button class="primary" id="addTop">＋ Add a place</button>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><div class="stat-label">PLACES LOGGED</div><div class="stat-value" id="totalCount">0</div><div class="stat-foot">In your directory</div></div>
+        <div class="stat-card"><div class="stat-label">FEATURES CHECKED</div><div class="stat-value" id="featureCount">0</div><div class="stat-foot">Across all places</div></div>
+        <div class="stat-card"><div class="stat-label">RECENTLY UPDATED</div><div class="stat-value" id="recentCount">—</div><div class="stat-foot">Most recent check</div></div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search places, areas or notes..." /></div>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Cafe & restaurant</option><option>Public building</option><option>Shop</option><option>Transport</option><option>Healthcare</option><option>Other</option></select>
+        <select id="sortSelect" aria-label="Sort places"><option value="recent">Recently updated</option><option value="az">Name A–Z</option><option value="checks">Most features checked</option></select>
+      </section>
+
+      <section class="section-heading"><div><h2>Your places</h2><p id="resultLabel">A record of what you've seen and checked</p></div><span class="count-pill" id="visibleCount">0 places</span></section>
+      <section id="placeGrid" class="place-grid"></section>
+      <div id="emptyState" class="empty-state"><div class="empty-illustration">⌖</div><h3>No places here yet</h3><p>Add a place and record the access features you personally checked.</p><button class="primary" id="emptyAdd">＋ Add your first place</button></div>
+      <footer>ACCESSNOTES <span>·</span> Your notes stay in this browser</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <form class="modal" id="placeForm">
+      <div class="modal-head"><div><div class="eyebrow">PLACE DETAILS</div><h2 id="modalTitle">Add a place</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <label>Place name <input id="placeName" required maxlength="70" placeholder="e.g. The Reading Room Cafe"></label>
+      <div class="form-row">
+        <label>Category<select id="placeCategory"><option>Cafe & restaurant</option><option>Public building</option><option>Shop</option><option>Transport</option><option>Healthcare</option><option>Other</option></select></label>
+        <label>Area / address<input id="placeArea" maxlength="100" placeholder="e.g. Downtown, Main Street"></label>
+      </div>
+      <div class="check-heading"><div><strong>Access features checked</strong><p>Choose only what you personally verified.</p></div><span class="checked-badge" id="checkedBadge">0 selected</span></div>
+      <div class="feature-grid" id="featureGrid"></div>
+      <label>Visit notes <textarea id="placeNotes" rows="3" maxlength="500" placeholder="What did you observe? Include useful details or limitations..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save place</button></div>
+      <p class="form-hint">Notes are personal observations, not an official accessibility certification.</p>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="static/app.js"></script>
+</body>
+</html>
